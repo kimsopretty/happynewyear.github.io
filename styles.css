@@ -30,14 +30,13 @@ body {
   inset: 0;
   pointer-events: none;
   overflow: hidden;
-  z-index: 0;
+  z-index: -1;
 }
 
 .light-beam {
   position: absolute;
   border-radius: 50%;
   opacity: 0.65;
-  will-change: transform;
   animation: drift 14s ease-in-out infinite alternate;
 }
 
@@ -79,6 +78,7 @@ body {
 /* ==================== SHELL ==================== */
 .phone-shell {
   position: relative;
+  isolation: isolate;
   z-index: 1;
   width: 100%;
   max-width: 430px;
@@ -250,11 +250,9 @@ body {
 @keyframes cardReveal {
   from {
     opacity: 0;
-    transform: translateY(24px);
   }
   to {
     opacity: 1;
-    transform: translateY(0);
   }
 }
 
@@ -661,7 +659,6 @@ body {
   opacity: 0;
   translate: 0 24px;
   scale: 0.97;
-  will-change: translate, scale, opacity;
   transition:
     opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
     translate 0.55s cubic-bezier(0.22, 1, 0.36, 1),
@@ -709,47 +706,28 @@ body {
   }
 }
 
-.card-screen:not(.hidden) .envelope-card,
-.card-screen:not(.hidden) .to-lover,
-.card-screen:not(.hidden) .arch-card,
-.card-screen:not(.hidden) .happy-title,
-.card-screen:not(.hidden) .polaroid-1,
-.card-screen:not(.hidden) .ticket-top-right,
-.card-screen:not(.hidden) .ticket-mid-left,
-.card-screen:not(.hidden) .dot {
-  will-change: transform, opacity;
+.card-screen:not(.hidden) .envelope-card.is-visible {
+  transition-delay: 0.04s;
 }
 
-.card-screen:not(.hidden) .envelope-card {
-  animation: softUnblurIn 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.04s both;
+.card-screen:not(.hidden) .arch-card.is-visible {
+  transition-delay: 0.14s;
 }
 
-.card-screen:not(.hidden) .to-lover {
-  animation: softUnblurIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.14s both;
+.card-screen:not(.hidden) .polaroid-1.is-visible {
+  transition-delay: 0.22s;
 }
 
-.card-screen:not(.hidden) .arch-card {
-  animation: softUnblurIn 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.18s both;
+.card-screen:not(.hidden) .ticket-top-right.is-visible {
+  transition-delay: 0.28s;
 }
 
-.card-screen:not(.hidden) .happy-title {
-  animation: softUnblurIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.32s both;
-}
-
-.card-screen:not(.hidden) .polaroid-1 {
-  animation: popSticker 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.28s both;
-}
-
-.card-screen:not(.hidden) .ticket-top-right {
-  animation: popSticker 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.38s both;
-}
-
-.card-screen:not(.hidden) .ticket-mid-left {
-  animation: popSticker 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.46s both;
+.card-screen:not(.hidden) .ticket-mid-left.is-visible {
+  transition-delay: 0.34s;
 }
 
 .card-screen:not(.hidden) .dot {
-  animation: popSticker 0.6s ease 0.24s both;
+  animation: popSticker 0.6s ease 0.2s both;
 }
 
 .card-screen:not(.hidden) .goals-scallop-card.is-visible {

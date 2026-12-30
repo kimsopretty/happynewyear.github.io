@@ -103,10 +103,7 @@ function initScrollAnimations() {
   const observer = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("is-visible");
-          observer.unobserve(entry.target);
-        }
+        entry.target.classList.toggle("is-visible", entry.isIntersecting);
       });
     },
     { threshold: 0.08 }
@@ -148,3 +145,31 @@ if (letterCover && letterBook) {
     letterBook.classList.add("is-open");
   });
 }
+
+if ("scrollRestoration" in history) {
+  history.scrollRestoration = "manual";
+}
+
+function resetCard() {
+  stopMusic();
+  if (bgMusic) {
+    bgMusic.currentTime = 0;
+  }
+  introScreen.classList.remove("hidden", "fade-out");
+  cardScreen.classList.add("hidden");
+  if (letterBook) {
+    letterBook.classList.remove("is-open");
+  }
+  document.querySelectorAll(".reveal.is-visible").forEach((el) => {
+    el.classList.remove("is-visible");
+  });
+  window.scrollTo(0, 0);
+}
+
+window.addEventListener("pageshow", (event) => {
+  if (event.persisted) {
+    resetCard();
+  } else {
+    window.scrollTo(0, 0);
+  }
+});
