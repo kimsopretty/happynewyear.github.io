@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy New Year 2027!</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Great+Vibes&family=Montserrat:wght@500;700;800;900&family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Poppins:wght@400;500;600&family=Shadows+Into+Light&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Animated dreamy sky-blue caustic background -->
+  <div class="sky-backdrop" aria-hidden="true">
+    <div class="light-beam beam-1"></div>
+    <div class="light-beam beam-2"></div>
+    <div class="light-beam beam-3"></div>
+  </div>
+
+  <main class="phone-shell">
+    <!-- ==================== INTRO SCREEN ==================== -->
+    <section id="introScreen" class="intro-screen" aria-label="2027 Greeting Cover">
+      <div class="cover-card">
+        <div class="year-display" aria-label="2027">
+          <span class="digit">2</span>
+          <span class="digit">0</span>
+          <span class="digit">2</span>
+          <span class="digit digit-slot">
+            <span class="smile-arc" aria-hidden="true"></span>
+            <span class="digit-6" aria-hidden="true">6</span>
+            <span class="digit-7">7</span>
+          </span>
+        </div>
+
+        <button id="openBtn" class="open-btn" type="button">OPEN</button>
+      </div>
+    </section>
+
+    <!-- ==================== REVEALED CARD ==================== -->
+    <section id="cardScreen" class="card-screen hidden" aria-label="Happy New Year Card">
+      <!-- Top-right music toggle -->
+      <button id="musicToggle" class="music-toggle" type="button" aria-label="Toggle music">
+        <span class="music-icon" id="musicIcon" aria-hidden="true">
+          <!-- Play icon by default -->
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2">
+            <polygon points="8,5 19,12 8,19" fill="currentColor" stroke="none"></polygon>
+          </svg>
+        </span>
+        <span id="musicLabel" class="music-label">TAP TO PLAY</span>
+      </button>
+
+      <!-- Top Header Area: Envelope + Arch Card + Polaroid 1 -->
+      <div class="hero-stage">
+        <div class="dot dot-white dot-top-left"></div>
+        <div class="dot dot-cyan dot-mid-left"></div>
+        <div class="dot dot-white dot-mid-right"></div>
+
+        <!-- White Envelope -->
+        <div class="envelope-card">
+          <div class="envelope-flap"></div>
+          <p class="to-lover">To Kim</p>
+        </div>
+
+        <!-- Ticket sticker top-right -->
+        <div class="ticket ticket-top-right" aria-hidden="true">
+          <span class="ticket-code">5220789</span>
+          <span class="ticket-text">good<br />things<br />are<br />coming</span>
+          <span class="ticket-code">48841225</span>
+        </div>
+
+        <!-- Cyan Arch Card -->
+        <div class="arch-card">
+          <h1 class="happy-title">
+            <span class="serif-word">HAPPY</span>
+            <span class="script-word">New Year,</span>
+            <span class="serif-word">Princess!</span>
+          </h1>
+        </div>
+
+        <!-- Polaroid 1 -->
+        <figure class="polaroid polaroid-1">
+          <div class="polaroid-img-wrap">
+            <img src="assets/kim.jpg" alt="Best of 2026 memory 1" />
+          </div>
+          <figcaption>Best of 2026</figcaption>
+        </figure>
+
+        <!-- Ticket sticker mid-left -->
+        <div class="ticket ticket-mid-left" aria-hidden="true">
+          <span class="ticket-code">5220789</span>
+          <span class="ticket-text">good<br />things<br />are<br />coming</span>
+          <span class="ticket-code">48841225</span>
+        </div>
+      </div>
+
+      <!-- Middle Section: Scalloped 2027 Goals + Polaroids 2, 3 & 4 -->
+      <div class="goals-stage">
+        <div class="goals-scallop-card reveal">
+          <h2 class="goals-heading">
+            <span class="goals-year">2027</span>
+            <span class="goals-sub">and</span>
+            <span class="goals-word">Goals</span>
+          </h2>
+
+          <ul class="goals-list">
+            <li>
+              <label class="goal-item">
+                <input type="checkbox" />
+                <span class="goal-box"></span>
+                <span class="goal-text">Have our first date.</span>
+              </label>
+            </li>
+            <li>
+              <label class="goal-item">
+                <input type="checkbox" />
+                <span class="goal-box"></span>
+                <span class="goal-text">Grow Individual and Together.</span>
+              </label>
+            </li>
+            <li>
+              <label class="goal-item">
+                <input type="checkbox" />
+                <span class="goal-box"></span>
+                <span class="goal-text">Go to church together.</span>
+              </label>
+            </li>
+            <li>
+              <label class="goal-item">
+                <input type="checkbox" />
+                <span class="goal-box"></span>
+                <span class="goal-text">Get to know you more.</span>
+              </label>
+            </li>
+              <li>
+              <label class="goal-item">
+                <input type="checkbox" />
+                <span class="goal-box"></span>
+                <span class="goal-text">Maging fur parents.</span>
+              </label>
+            </li>
+             <li>
+              <label class="goal-item">
+                <input type="checkbox" />
+                <span class="goal-box"></span>
+                <span class="goal-text">Asarin ka lang buong taon.</span>
+              </label>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Polaroid 2 -->
+        <figure class="polaroid polaroid-2 reveal">
+          <div class="polaroid-img-wrap">
+            <img src="assets/kali.jpg" alt="Best of 2026 memory 2" />
+          </div>
+          <figcaption>Best of 2026</figcaption>
+        </figure>
+
+        <!-- Polaroid 3 -->
+        <figure class="polaroid polaroid-3 reveal">
+          <div class="polaroid-img-wrap">
+            <img src="assets/josh.jpg" alt="Best of 2026 memory 3" />
+          </div>
+          <figcaption>Best of 2026</figcaption>
+        </figure>
+
+        <!-- Polaroid 4 (add your 4th photo in assets/ and update src) -->
+        <figure class="polaroid polaroid-4 reveal">
+          <div class="polaroid-img-wrap">
+            <img src="assets/kal.jpg" alt="Best of 2026 memory 4" />
+          </div>
+          <figcaption>Best of 2026</figcaption>
+        </figure>
+
+        <!-- Ticket sticker bottom-right -->
+        <div class="ticket ticket-bottom-right reveal" aria-hidden="true">
+          <span class="ticket-code">5220789</span>
+          <span class="ticket-text">good<br />things<br />are<br />coming</span>
+          <span class="ticket-code">48841225</span>
+        </div>
+      </div>
+
+      <!-- Bottom Message Footer -->
+      <footer class="message-footer reveal">
+        <div id="letterBook" class="letter-book">
+          <div class="letter-cover" id="letterCover">
+            <div class="cover-spine" aria-hidden="true"></div>
+            <div class="cover-inner">
+              <span class="cover-tag">For Kim</span>
+              <h3 class="cover-title">A Little Note</h3>
+              <p class="cover-subtitle">Before 2027 begins...</p>
+              <button id="openLetterBtn" class="open-letter-btn" type="button">OPEN</button>
+            </div>
+          </div>
+
+          <div class="letter-glass">
+            <p>
+              Hello Kim, pinili kong color theme is Pink and Blue kasi alam kong favorite mo yung pink
+              and favorite ko yung blue, pero bagay naman pag pinagsama diba HAHAHA, pasensya na
+              yan lang picture mo na nalagay ko, yan lang kasi meron ako.
+              
+              Anyways, Happy New Year Ganda.
+            </p>
+            <p>
+              As another year begins, may we welcome it with grateful hearts, renewed hope,
+              and the courage to embrace new beginnings. May this year bring us closer to our dreams,
+              fill our days with meaningful moments, and remind us to appreciate even the little things.
+            </p>
+            <p>
+              Here's to another year of love, growth, happiness, and beautiful memories.
+              May the best days still be ahead of us.
+            </p>
+            <p class="closing-line">
+              Happy New Year, Kim and sa Family mo! May this year be kinder, brighter, and filled with countless reasons to smile.
+            </p>
+          </div>
+        </div>
+      </footer>
+    </section>
+  </main>
+
+  <!-- Optional MP3 file: drop your song as assets/music.mp3 -->
+  <audio id="bgMusic" src="assets/music.mp4" loop preload="auto"></audio>
+
+  <script src="script.js"></script>
+</body>
+</html>
